@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maestro — AI Build Verification. Ship Working Code. Every Time.</title>
+<meta name="description" content="Maestro is an AI build verification tool that runs a 14-point Guardian pipeline on your code. Catches bugs Cursor, Claude Code, and Copilot miss. Auto-fixes what it can. Guarantees output works before delivery.">
+<meta name="keywords" content="AI code verification, LLM bug detection, code quality, AI coding tools, Cursor, Claude Code, Copilot">
+<meta property="og:title" content="Maestro — AI Build Verification Tool">
+<meta property="og:description" content="Ship working code. Every time. Maestro catches bugs AI coding tools miss and auto-fixes them.">
+<meta property="og:url" content="https://ivo1974kanchev-arch.github.io/maestro-pages/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Maestro — AI Build Verification">
+<meta name="twitter:description" content="Your AI Code Assistant's Safety Net. 14-point Guardian pipeline for LLM-generated code.">
+<script defer data-domain="maestro.sh" src="https://plausible.io/js/script.js"></script>
+<style>
+:root {
+  --bg: #08080f;
+  --bg-card: #0f0f1a;
+  --bg-code: #0a0a14;
+  --border: #1a1a30;
+  --text: #e0e0f0;
+  --text-muted: #7878a0;
+  --accent: #6c5ce7;
+  --accent-light: #8b7cf7;
+  --accent2: #00cec9;
+  --green: #00b894;
+  --yellow: #fdcb6e;
+  --red: #e17055;
+  --orange: #e17055;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'SF Mono', monospace, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* Nav */
+nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; max-width: 1080px; margin: 0 auto; border-bottom: 1px solid var(--border); }
+nav .logo { font-size: 1.2em; font-weight: 700; color: #fff; text-decoration: none; }
+nav .logo span { color: var(--accent); }
+nav .nav-links { display: flex; gap: 24px; align-items: center; }
+nav .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9em; transition: color 0.2s; }
+nav .nav-links a:hover { color: #fff; }
+nav .nav-links .btn-gh { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.85em; color: var(--text-muted); text-decoration: none; transition: all 0.2s; }
+nav .nav-links .btn-gh:hover { border-color: var(--accent); color: #fff; background: rgba(108,92,231,0.1); }
+
+/* Hero */
+.hero { padding: 100px 0 80px; text-align: center; background: radial-gradient(ellipse at 50% 0%, rgba(108,92,231,0.08) 0%, transparent 60%); }
+.hero .badge { display: inline-block; background: rgba(108,92,231,0.12); border: 1px solid rgba(108,92,231,0.25); color: var(--accent-light); padding: 4px 14px; border-radius: 20px; font-size: 0.8em; margin-bottom: 24px; }
+.hero h1 { font-size: 3.2em; font-weight: 800; line-height: 1.15; margin-bottom: 20px; letter-spacing: -0.02em; }
+.hero h1 .gradient { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { font-size: 1.15em; color: var(--text-muted); max-width: 650px; margin: 0 auto 36px; }
+.hero .cta-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.hero .cta-primary { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--accent), #8b7cf7); color: #fff; padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 1em; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+.hero .cta-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(108,92,231,0.35); }
+.hero .cta-secondary { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); color: var(--text); padding: 14px 32px; border-radius: 8px; font-weight: 500; font-size: 1em; text-decoration: none; transition: all 0.2s; }
+.hero .cta-secondary:hover { border-color: var(--accent); background: rgba(108,92,231,0.08); }
+.hero .install-box { margin: 40px auto 0; max-width: 520px; background: var(--bg-code); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; text-align: left; display: flex; align-items: center; justify-content: space-between; }
+.hero .install-box code { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.9em; color: var(--accent2); }
+.hero .install-box .copy-btn { background: none; border: 1px solid var(--border); color: var(--text-muted); padding: 6px 14px; border-radius: 5px; font-size: 0.8em; cursor: pointer; transition: all 0.2s; }
+.hero .install-box .copy-btn:hover { border-color: var(--accent); color: #fff; }
+
+/* Terminal Demo */
+.terminal-demo { margin: 0 auto 60px; max-width: 680px; background: #0a0a14; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.terminal-demo .term-header { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: #0d0d1a; border-bottom: 1px solid var(--border); }
+.terminal-demo .term-dot { width: 10px; height: 10px; border-radius: 50%; }
+.terminal-demo .term-dot:nth-child(1) { background: #ff5f57; }
+.terminal-demo .term-dot:nth-child(2) { background: #febc2e; }
+.terminal-demo .term-dot:nth-child(3) { background: #28c840; }
+.terminal-demo .term-title { font-size: 0.75em; color: var(--text-muted); margin-left: 8px; }
+.terminal-demo .term-body { padding: 20px; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.8em; line-height: 1.7; }
+.terminal-demo .term-body .prompt { color: var(--accent2); }
+.terminal-demo .term-body .output { color: var(--text-muted); }
+.terminal-demo .term-body .pass { color: var(--green); }
+.terminal-demo .term-body .fail { color: var(--red); }
+.terminal-demo .term-body .warn { color: var(--yellow); }
+
+/* Stats */
+.stats { display: flex; justify-content: center; gap: 64px; padding: 40px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.stat-item { text-align: center; }
+.stat-num { font-size: 2.4em; font-weight: 800; color: var(--accent); }
+.stat-label { font-size: 0.85em; color: var(--text-muted); margin-top: 4px; }
+
+/* Sections */
+section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+section:last-of-type { border-bottom: none; }
+h2 { font-size: 2em; font-weight: 700; margin-bottom: 16px; text-align: center; }
+h2 .gradient { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.section-sub { text-align: center; color: var(--text-muted); max-width: 600px; margin: 0 auto 48px; font-size: 1.05em; }
+
+/* Feature Grid */
+.features { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+@media (max-width: 768px) { .features { grid-template-columns: 1fr; } }
+.feature-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; transition: border-color 0.2s, transform 0.2s; }
+.feature-card:hover { border-color: rgba(108,92,231,0.3); transform: translateY(-2px); }
+.feature-card .icon { font-size: 1.5em; margin-bottom: 12px; display: block; }
+.feature-card h3 { font-size: 1.05em; font-weight: 600; margin-bottom: 10px; color: #fff; }
+.feature-card p { font-size: 0.9em; color: var(--text-muted); line-height: 1.6; }
+
+/* How It Works */
+.steps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+@media (max-width: 768px) { .steps { grid-template-columns: 1fr; } }
+.step { text-align: center; padding: 32px 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; position: relative; }
+.step .num { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(108,92,231,0.15); color: var(--accent); font-weight: 700; font-size: 1em; margin-bottom: 16px; }
+.step h3 { font-size: 1.05em; font-weight: 600; margin-bottom: 8px; color: #fff; }
+.step p { font-size: 0.88em; color: var(--text-muted); }
+.step-arrow { display: none; }
+
+/* Guardian Pipeline */
+.pipeline { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 40px; margin-top: 24px; }
+.pipeline h3 { font-size: 1.15em; font-weight: 600; margin-bottom: 20px; color: #fff; text-align: center; }
+.check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 600px) { .check-grid { grid-template-columns: 1fr; } }
+.check-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: rgba(0,0,0,0.2); border-radius: 6px; font-size: 0.88em; }
+.check-item .check { color: var(--green); font-weight: 700; }
+
+/* CTA */
+.cta-section { text-align: center; padding: 80px 0; }
+.cta-section h2 { font-size: 2.2em; margin-bottom: 16px; }
+.cta-section p { color: var(--text-muted); max-width: 500px; margin: 0 auto 32px; font-size: 1.05em; }
+.cta-section .btn-big { display: inline-block; background: linear-gradient(135deg, var(--accent), #8b7cf7); color: #fff; padding: 16px 40px; border-radius: 8px; font-weight: 600; font-size: 1.1em; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+.cta-section .btn-big:hover { transform: translateY(-2px); box-shadow: 0 10px 35px rgba(108,92,231,0.4); }
+.cta-section .sub { margin-top: 16px; font-size: 0.85em; color: var(--text-muted); }
+
+/* Footer */
+footer { text-align: center; padding: 32px 0; color: var(--text-muted); font-size: 0.85em; border-top: 1px solid var(--border); }
+footer a { color: var(--accent); text-decoration: none; }
+
+/* Hero section - pipeline visual */
+.hero-pipeline { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 40px auto; flex-wrap: wrap; max-width: 700px; }
+.hero-pipeline .pipe-step { display: flex; align-items: center; gap: 6px; background: var(--bg-card); border: 1px solid var(--border); padding: 8px 14px; border-radius: 6px; font-size: 0.78em; color: var(--text-muted); }
+.hero-pipeline .pipe-step.active { border-color: rgba(108,92,231,0.4); color: var(--accent-light); background: rgba(108,92,231,0.08); }
+.hero-pipeline .pipe-arrow { color: var(--text-muted); font-size: 0.8em; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Maestr<span>o</span></a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#pipeline">Guardian Pipeline</a>
+    <a href="https://github.com/ivo1974kanchev-arch/maestro-guard" class="btn-gh">📦 GitHub</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="container">
+    <div class="badge">✦ v0.1.0 — Open Source · MIT</div>
+    <h1><span class="gradient">Ship Working Code.</span><br>Every Time.</h1>
+    <p>Maestro is an AI build verification tool that runs a <strong>14-point Guardian pipeline</strong> on your code. Catches bugs Cursor, Claude Code, and Copilot miss. Auto-fixes what it can. Guarantees output works before delivery.</p>
+    
+    <div class="cta-group">
+      <a href="https://github.com/ivo1974kanchev-arch/maestro-guard" class="cta-primary">📦 Install via pip →</a>
+      <a href="https://github.com/ivo1974kanchev-arch/maestro-guard" class="cta-secondary">View on GitHub ↗</a>
+    </div>
+
+    <div class="install-box">
+      <code>$ pip install maestro-guard && maestro-guard check index.html</code>
+      <button class="copy-btn" onclick="navigator.clipboard.writeText('pip install maestro-guard && maestro-guard check index.html')">Copy</button>
+    </div>
+
+    <div class="hero-pipeline">
+      <span class="pipe-step active">📝 Spec</span>
+      <span class="pipe-arrow">→</span>
+      <span class="pipe-step active">🏗️ Build</span>
+      <span class="pipe-arrow">→</span>
+      <span class="pipe-step active">🛡️ Guardian (14 Checks)</span>
+      <span class="pipe-arrow">→</span>
+      <span class="pipe-step active">🔧 Auto-fix</span>
+      <span class="pipe-arrow">→</span>
+      <span class="pipe-step active">✅ Verified</span>
+    </div>
+  </div>
+</div>
+
+<div class="terminal-demo">
+  <div class="term-header">
+    <span class="term-dot"></span>
+    <span class="term-dot"></span>
+    <span class="term-dot"></span>
+    <span class="term-title">maestro-guard check index.html</span>
+  </div>
+  <div class="term-body">
+    <span class="prompt">$</span> maestro-guard check index.html<br>
+    <span class="output">─────────────────────────────────</span><br>
+    <span class="output"> Maestro Guardian — 14-point check</span><br>
+    <span class="output">─────────────────────────────────</span><br>
+    <span class="pass">✓</span> <span class="output">JS Syntax Check</span><br>
+    <span class="pass">✓</span> <span class="output">DOM Reference Validation</span><br>
+    <span class="pass">✓</span> <span class="output">Console Error Detection</span><br>
+    <span class="pass">✓</span> <span class="output">Inline XSS Vector Scan</span><br>
+    <span class="pass">✓</span> <span class="output">HTML Validation</span><br>
+    <span class="pass">✓</span> <span class="output">CSS Selector Integrity</span><br>
+    <span class="fail">✗</span> <span class="output">Spec Fulfillment: concept drift detected</span><br>
+    <span class="warn">⚠</span> <span class="output">Auto-fix applied: MOCK_DATA → real template</span><br>
+    <span class="output">─────────────────────────────────</span><br>
+    <span class="output">Score: </span><span class="warn">78/100</span> <span class="output">· Verdict: </span><span class="pass">PASS (with fixes)</span><br>
+    <span class="output">─────────────────────────────────</span>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat-item"><div class="stat-num">14</div><div class="stat-label">Guardian Checks</div></div>
+  <div class="stat-item"><div class="stat-num">85</div><div class="stat-label">Tests Passing</div></div>
+  <div class="stat-item"><div class="stat-num">7</div><div class="stat-label">Bug Patterns Auto-Fixed</div></div>
+  <div class="stat-item"><div class="stat-num">5</div><div class="stat-label">Review Perspectives</div></div>
+</div>
+
+<section id="features">
+  <div class="container">
+    <h2><span class="gradient">What Maestro Catches</span></h2>
+    <p class="section-sub">AI coding tools generate great code — but they also generate silent, subtle bugs. Maestro finds them before they reach production.</p>
+    <div class="features">
+      <div class="feature-card">
+        <span class="icon">🔍</span>
+        <h3>Broken DOM References</h3>
+        <p>Catches IDs, classes, and selectors referenced in JS but missing from HTML. The #1 hidden bug in AI-generated UIs.</p>
+      </div>
+      <div class="feature-card">
+        <span class="icon">🕵️</span>
+        <h3>Console Errors in Production</h3>
+        <p>Detects leftover console.errors, debug logs, and dev-only code that LLMs leave behind. Blocks them from shipping.</p>
+      </div>
+      <div class="feature-card">
+        <span class="icon">🛡️</span>
+        <h3>XSS &amp; Security Vectors</h3>
+        <p>Flags inline event handlers, innerHTML usage, and missing CSP headers — the most common AI-generated security gaps.</p>
+      </div>
+      <div class="feature-card">
+        <span class="icon">📐</span>
+        <h3>Spec Fulfillment Gate</h3>
+        <p>LLM-powered verifier reads your original spec and checks if the output actually implements what was asked — not just "does it compile?"</p>
+      </div>
+      <div class="feature-card">
+        <span class="icon">🔧</span>
+        <h3>Auto-Fix Pipeline</h3>
+        <p>15+ bug patterns auto-detected and fixed: MOCK_DATA left in production, template literals broken, e.target_N patterns, and more.</p>
+      </div>
+      <div class="feature-card">
+        <span class="icon">👁️</span>
+        <h3>5-Perspective Code Review</h3>
+        <p>Each build is reviewed by 5 AI agents: Security, UX, Code Quality, SEO, and Business Viability — with heuristic fallback when LLMs are unavailable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works">
+  <div class="container">
+    <h2><span class="gradient">How It Works</span></h2>
+    <p class="section-sub">Three commands. One pipeline. Zero guesswork.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Write Your Spec</h3>
+        <p>Define what you want to build in a simple markdown spec. Maestro uses it as ground truth for verification.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Build With Any AI Tool</h3>
+        <p>Use Cursor, Claude Code, Copilot, or Codex — whatever generates the best code for you. Maestro is tool-agnostic.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Guardian Verifies</h3>
+        <p>Run <code>maestro-guard check</code> — 14 checks, auto-fixes, and spec fulfillment gate. Pass or don't ship.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline">
+  <div class="container">
+    <h2><span class="gradient">The Guardian Pipeline</span></h2>
+    <p class="section-sub">Every check must pass at 100/100 or delivery is blocked. Here's what runs on every file:</p>
+    <div class="pipeline">
+      <h3>14 Checks Across 5 Dimensions</h3>
+      <div class="check-grid">
+        <div class="check-item"><span class="check">✓</span> JS Syntax Validation</div>
+        <div class="check-item"><span class="check">✓</span> DOM Reference Integrity</div>
+        <div class="check-item"><span class="check">✓</span> Console Error Detection</div>
+        <div class="check-item"><span class="check">✓</span> Inline Event Handler Scan</div>
+        <div class="check-item"><span class="check">✓</span> HTML Semantic Structure</div>
+        <div class="check-item"><span class="check">✓</span> CSS Selector Validation</div>
+        <div class="check-item"><span class="check">✓</span> Server Response Validation</div>
+        <div class="check-item"><span class="check">✓</span> Content-Security-Policy</div>
+        <div class="check-item"><span class="check">✓</span> Magic Number Detection</div>
+        <div class="check-item"><span class="check">✓</span> Truncation Detection</div>
+        <div class="check-item"><span class="check">✓</span> Comment Density Analysis</div>
+        <div class="check-item"><span class="check">✓</span> Loading State Detection</div>
+        <div class="check-item"><span class="check">✓</span> Accessibility Check</div>
+        <div class="check-item"><span class="check">✓</span> Spec Fulfillment Gate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2><span class="gradient">Open Source. MIT. Zero Dependencies.</span></h2>
+    <p class="section-sub">Maestro Guard weighs nothing. Pure Python stdlib. No npm, no Docker, no cloud service. Drop it in any CI/CD pipeline.</p>
+    <div style="text-align:center;margin-top:24px;">
+      <a href="https://github.com/ivo1974kanchev-arch/maestro-guard" class="cta-primary">View on GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<div class="cta-section">
+  <div class="container">
+    <h2>Stop Shipping Broken AI Code</h2>
+    <p>Maestro catches what your AI coding tool misses. One command. Every build. Guaranteed.</p>
+    <a href="https://github.com/ivo1974kanchev-arch/maestro-guard" class="btn-big">📦 Install Maestro →</a>
+    <p class="sub"><code>pip install maestro-guard</code> · Open Source · MIT</p>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <p><a href="https://github.com/ivo1974kanchev-arch/maestro-guard">Maestro</a> · Open Source (MIT) · Built for developers who want AI-generated code they can trust.</p>
+  </div>
+</footer>
+
+</body>
+</html>
